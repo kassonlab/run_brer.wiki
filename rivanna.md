@@ -46,6 +46,12 @@ Then, don't forget to exit the interactive job!
 
 After loading the `ninja` module, I find I have to reload the python module.
 
+Also (**warning**), the system `pip` installation may not be hidden by the virtual environment `pip` until you upgrade it.
+Moreover, every time you `module load` python, your virtual environment paths get superseded. Make sure to load the required
+rivanna modules *before* activating the virtual environment.
+Forgetting to do so will result in packages being installed to your non-venv "user" directory (`~/.local`) instead of
+to *e.g.* `/home/mei2n/venv/gmxapi-tmpi-gpu/lib/python3.8/site-packages`, and inability to find `libpython`, which is **very confusing**.
+
 ```
 module unload python
 module load gcc/9.2.0 cuda/11.0.228 openmpi/3.1.6 python/3.8.8
@@ -54,7 +60,7 @@ module load gcc/9.2.0 cuda/11.0.228 openmpi/3.1.6 python/3.8.8
 
 python -m venv --system-site-packages ~/venv/gmxapi-tmpi-gpu
 . ~/venv/gmxapi-tmpi-gpu/bin/activate
-pip install --upgrade pip setuptools
+python -m pip install --upgrade pip setuptools
 
 pip install gmxapi
 ```
@@ -77,3 +83,7 @@ pushd run_brer
  pip install .
 popd
 ```
+
+## TODO
+
+I have not actually run test jobs with the resulting installation.
